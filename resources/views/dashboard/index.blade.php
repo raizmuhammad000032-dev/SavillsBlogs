@@ -1,5 +1,121 @@
 @extends('dashboard.master')
 @php use Illuminate\Support\Str; @endphp
+
+<style>
+    .table-responsive {
+        border-radius: 15px;
+        overflow: auto;
+    }
+
+    .table {
+        min-width: 900px;
+    }
+
+    .table td,
+    .table th {
+        vertical-align: middle;
+    }
+
+    .table-img {
+        width: 70px;
+        height: 70px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .action-buttons .btn {
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Dashboard Cards */
+
+    .glass {
+        border-radius: 18px;
+        padding: 20px;
+    }
+
+    /* Tablet */
+
+    @media (max-width:992px) {
+
+        h2 {
+            font-size: 28px;
+        }
+
+        .glass {
+            padding: 18px;
+        }
+
+    }
+
+    /* Mobile */
+
+    @media (max-width:768px) {
+
+        .main {
+            padding: 15px;
+        }
+
+        h2 {
+            font-size: 24px;
+            text-align: center;
+        }
+
+        .glass {
+            padding: 15px;
+        }
+
+        .table-img {
+            width: 55px;
+            height: 55px;
+        }
+
+        .action-buttons .btn {
+            width: 34px;
+            height: 34px;
+            font-size: 13px;
+        }
+
+    }
+
+    /* Small Mobile */
+
+    @media (max-width:576px) {
+
+        h2 {
+            font-size: 22px;
+        }
+
+        .glass {
+            padding: 12px;
+        }
+
+        .table {
+            font-size: 13px;
+        }
+
+        .table-img {
+            width: 45px;
+            height: 45px;
+        }
+
+        .btn {
+            font-size: 12px;
+        }
+
+    }
+</style>
 @section('content')
     <!-- MAIN -->
     <div class="main">
@@ -38,19 +154,19 @@
 
                 <h2 class="mb-4">All Posts</h2>
 
-                <div class="table-responsive glass p-3">
+                <div class="table-responsive">
 
-                    <table class="table table-dark table-hover align-middle">
+                    <table class="table table-dark table-hover align-middle text-nowrap mb-0">
 
                         <thead>
                             <tr>
                                 <th>ID</th>
                                 <th>Title</th>
                                 <th>Category</th>
-                                <th>Description</th>
+                                {{-- <th>Description</th> --}}
                                 <th>Image</th>
                                 <th>PDF</th>
-                                <th>Actions</th>
+                                <th class="text-center">Actions</th>
                             </tr>
                         </thead>
 
@@ -58,50 +174,68 @@
 
                             @foreach ($posts as $post)
                                 <tr>
+
                                     <td>{{ $post->id }}</td>
 
                                     <td>{{ $post->title }}</td>
 
-                                    <td>{{ $post->category }}</td>
-
                                     <td>
-                                        {{ Str::limit($post->description, 60) }}
+                                        <span class="badge bg-warning text-dark">
+                                            {{ $post->category }}
+                                        </span>
                                     </td>
 
-                                    <!-- IMAGE -->
+                                    {{-- <td>
+                                        <textarea name="" id="" cols="30" rows="10">
+                                        
+                                        {{ Str::limit($post->description, 80) }}
+                                    
+                                    </textarea>
+                                    </td> --}}
+
                                     <td>
                                         @if ($post->image)
-                                            <img src="{{ asset('storage/' . $post->image) }}" width="60"
-                                                class="rounded">
+                                            <img src="{{ asset('storage/' . $post->image) }}" class="table-img rounded">
                                         @else
                                             N/A
                                         @endif
                                     </td>
 
-                                    <!-- PDF DOWNLOAD -->
                                     <td>
-                                        @if ($post->pdf)
-                                            <a href="{{ asset('storage/' . $post->pdf) }}" class="btn btn-sm btn-info"
-                                                target="_blank">
 
-                                                ⬇ Download
+                                        @if ($post->pdf)
+                                            <a href="{{ asset('storage/' . $post->pdf) }}" target="_blank"
+                                                class="btn btn-info btn-sm">
+
+                                                <i class="bi bi-file-earmark-pdf"></i>
+
                                             </a>
                                         @else
                                             N/A
                                         @endif
+
                                     </td>
 
-                                    <!-- ACTIONS -->
                                     <td>
 
-                                        <a href="{{ route('post.edit', $post->id) }}" class="btn btn-sm btn-warning">
-                                            Edit
-                                        </a>
+                                        <div class="action-buttons">
 
-                                        <a href="{{ route('post.delete', $post->id) }}"
-                                            onclick="return confirm('Are you sure?')" class="btn btn-sm btn-danger">
-                                            Delete
-                                        </a>
+                                            <a href="{{ route('post.single', $post->id) }}" class="btn btn-primary btn-sm">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+
+                                            <a href="{{ route('post.edit', $post->id) }}" class="btn btn-warning btn-sm">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+
+                                            <a href="{{ route('post.delete', $post->id) }}"
+                                                onclick="return confirm('Are you sure?')" class="btn btn-danger btn-sm">
+
+                                                <i class="bi bi-trash"></i>
+
+                                            </a>
+
+                                        </div>
 
                                     </td>
 

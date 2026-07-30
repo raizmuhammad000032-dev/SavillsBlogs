@@ -61,9 +61,10 @@ class PostController extends Controller
     // edite post
     public function edit($id)
     {
-        // $post = Post::findOrFail($id);
-        dd($id);
-        // return view('dashboard.post.edit', compact('post'));
+        $post = Post::findOrFail($id);
+
+        // dd($id);
+        return view('dashboard.post.edit', compact('post'));
     }
 
     //  updated here
@@ -130,5 +131,19 @@ class PostController extends Controller
         $post->delete();
 
         return redirect()->back()->with('success', 'Post deleted successfully!');
+    }
+
+    public function single($id)
+    {
+        $post = Post::findOrFail($id);
+
+        return view('dashboard.singlepost', compact('post'));
+    }
+
+    public function trash()
+    {
+        $posts = Post::onlyTrashed()->latest()->get();
+
+        return view('dashboard.trash', compact('posts'));
     }
 }

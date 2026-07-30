@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Blog Pro</title>
+    <title> Savills Blogs</title>
 
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -140,23 +140,31 @@
     </style>
 </head>
 
-<body>
+<body class="text-warning">
 
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="#">MR Blog Pro</a>
+            <a class="navbar-brand fw-bold text-warning" href="https://www.savills.pk/" target="_blank">Savills
+                Blogs</a>
 
             <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <div class="collapse navbar-collapse" id="nav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link">Home</a></li>
-                    <li class="nav-item"><a class="nav-link">Blogs</a></li>
-                    <li class="nav-item"><a class="nav-link">Categories</a></li>
-                    <li class="nav-item"><a class="nav-link">Contact</a></li>
+            <div class="collapse navbar-collapse  " id="nav">
+                <ul class="navbar-nav ms-auto bg-dark text-center ">
+                    <li class="nav-item"><a class="nav-link text-warning fw-bold" href="https://www.savills.pk/"
+                            target="_blank">Home</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link  text-warning fw-bold"
+                            href="https://www.savills.pk/find-a-property/" target="_blank">Find
+                            Property</a></li>
+                    <li class="nav-item"><a class="nav-link  text-warning fw-bold"
+                            href="https://www.savills.pk/find-a-service/" target="_blank">Find
+                            Service</a></li>
+                    <li class="nav-item"><a class="nav-link  text-warning fw-bold"
+                            href="https://www.savills.pk/talk-to-us/" target="_blank">Talk Us</a></li>
                 </ul>
             </div>
         </div>
@@ -164,8 +172,8 @@
 
     <!-- HERO -->
     <div class="hero">
-        <h1>MR Blog Pro</h1>
-        <p>AI • Cyber Security • Web Development • Future Tech</p>
+        <h1>Welcome To Savills Pakistan</h1>
+        <p>Here you will see the latest Blogs of savills pakistan real estate International company</p>
 
         <div class="search-box">
             <input type="text" class="form-control text-primary" placeholder="Search futuristic blogs...">
@@ -203,6 +211,8 @@
                         @else
                             N/A
                         @endif
+                        <a href="https://www.savills.pk/" class="btn btn-lg btn-warning mt-3" target="_blank">Visit
+                            Savills</a>
 
                     </div>
                 </div>
@@ -214,7 +224,7 @@
 
     <!-- FOOTER -->
     <footer>
-        © 2026 MR Blog Pro | Designed with Premium Glass UI
+        © 2026 Savills Pakistan| Designed with Premium UI
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
